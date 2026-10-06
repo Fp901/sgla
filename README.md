@@ -186,4 +186,4 @@ an enquiry is never lost either way.
 
 - `npm audit` reports `path-to-regexp` via `@vercel/routing-utils`, a build-time dependency of the Vercel adapter. It does not ship to the browser or run at request time; it will clear when Vercel updates their package.
 - `/privacy` and `/terms` describe how the site actually works but are marked as drafts and have not been reviewed by a solicitor.
-- `/about` has a clearly marked placeholder for François's background paragraph.
+- `/about` has a clearly marked placeholder for Francois's background paragraph.

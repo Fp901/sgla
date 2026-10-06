@@ -26,7 +26,7 @@ export const site = {
     incorporated: '2025-10-02',
     url: 'https://find-and-update.company-information.service.gov.uk/company/16758759',
   },
-  founder: 'François Pretorius',
+  founder: 'Francois Pretorius',
   /** Primary conversion action. Used for every main CTA. */
   cta: {
     label: 'Show me your website',

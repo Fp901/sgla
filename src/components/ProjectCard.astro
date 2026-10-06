@@ -156,13 +156,15 @@ const isExternal = project.url?.startsWith('http');
     border-radius: var(--radius-lg);
   }
 
-  .project__link:focus-visible {
-    box-shadow: none;
-  }
+  @supports selector(:has(*)) {
+    .project__link:focus-visible {
+      box-shadow: none;
+    }
 
-  .project:has(.project__link:focus-visible) {
-    box-shadow: var(--focus-ring);
-    border-radius: var(--radius-lg);
+    .project:has(.project__link:focus-visible) {
+      box-shadow: var(--focus-ring);
+      border-radius: var(--radius-lg);
+    }
   }
 
   .project__category {

@@ -109,7 +109,13 @@ const year = new Date().getFullYear();
     list-style: none;
     padding: 0;
     display: grid;
-    gap: var(--space-xs);
+    gap: 0;
+  }
+
+  .footer__nav a,
+  .footer__legal a {
+    display: inline-block;
+    padding-block: 0.55rem;
   }
 
   .footer a:not(.footer__logo) {
@@ -149,6 +155,10 @@ const year = new Date().getFullYear();
   .footer__legal ul {
     display: flex;
     gap: var(--space-md);
+  }
+
+  .footer__legal {
+    padding-top: var(--space-md);
   }
 
   @media (min-width: 48em) {
