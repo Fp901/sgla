@@ -70,23 +70,14 @@ const steps = [
 >
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero__inner">
-      <p class="eyebrow">Building services &amp; compliance · England</p>
-      <h1 id="hero-title" class="hero__title">
-        Looking to buy, and run, one good business.
-      </h1>
-      <p class="lede hero__lede">
-        SGLA Ltd is the company through which I am acquiring an established UK business in building
-        services or compliance. I will run it myself as managing director, keep the team and the
-        name in place, and work with the current owner on a proper handover.
-      </p>
+      <p class="eyebrow hero__eyebrow">Building services &amp; compliance · England</p>
       <p class="byline">
         {/* Decorative: the name sits right beside it. */}
         <Image
           src={headshot}
           alt=""
-          width={64}
-          height={64}
-          densities={[1, 2]}
+          widths={[112, 224, 400]}
+          sizes="(min-width: 64em) 14rem, 3.5rem"
           class="byline__photo"
           loading="eager"
         />
@@ -96,6 +87,14 @@ const steps = [
             {site.founder.jobTitle}, {site.name}
           </span>
         </span>
+      </p>
+      <h1 id="hero-title" class="hero__title">
+        Looking to buy, and run, one good business.
+      </h1>
+      <p class="lede hero__lede">
+        SGLA Ltd is the company through which I am acquiring an established UK business in building
+        services or compliance. I will run it myself as managing director, keep the team and the
+        name in place, and work with the current owner on a proper handover.
       </p>
       <Button href="#contact" size="lg" arrow="down" event="cta_hero" class="hero__cta">
         Get in touch
@@ -234,29 +233,49 @@ const steps = [
     padding-block: clamp(3.5rem, 2rem + 6vw, 7.5rem) clamp(3rem, 2rem + 4vw, 6rem);
   }
 
+  /*
+   * One grid, two arrangements. Narrow: the byline sits between the eyebrow and
+   * the headline, so "I" has a face before it is read. Wide: it moves into the
+   * empty right-hand column as a larger portrait beside the text.
+   */
   .hero__inner {
     display: grid;
     gap: var(--space-md);
     justify-items: start;
+    grid-template-areas:
+      'eyebrow'
+      'byline'
+      'title'
+      'lede'
+      'cta'
+      'facts';
   }
 
+  .hero__eyebrow {
+    grid-area: eyebrow;
+  }
+
+
   .hero__title {
+    grid-area: title;
     max-width: 12em;
     font-size: clamp(2.375rem, 1.5rem + 3.6vw, 4.5rem);
   }
 
   /* The most important paragraph on the page: demoted by size, not by colour. */
   .hero__lede {
+    grid-area: lede;
     max-width: 36em;
     margin-top: var(--space-xs);
     color: var(--color-text);
   }
 
   .byline {
+    grid-area: byline;
     display: flex;
     align-items: center;
     gap: var(--space-sm);
-    margin-top: var(--space-xs);
+    margin-bottom: var(--space-xs);
     line-height: 1.35;
   }
 
@@ -276,11 +295,40 @@ const steps = [
     font-size: var(--text-sm);
   }
 
+  @media (min-width: 64em) {
+    .hero__inner {
+      grid-template-columns: minmax(0, 1fr) 14rem;
+      column-gap: var(--space-2xl);
+      grid-template-areas:
+        'eyebrow byline'
+        'title   byline'
+        'lede    byline'
+        'cta     byline'
+        'facts   byline';
+    }
+
+    .byline {
+      align-self: center;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: 0;
+    }
+
+    .byline :global(.byline__photo) {
+      width: 14rem;
+      height: 14rem;
+      border-radius: var(--radius-lg);
+    }
+  }
+
   .hero :global(.hero__cta) {
+    grid-area: cta;
     margin-top: var(--space-sm);
   }
 
   .hero__facts {
+    grid-area: facts;
     list-style: none;
     padding: var(--space-md) 0 0;
     margin-top: var(--space-lg);
