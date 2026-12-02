@@ -50,7 +50,9 @@ import Button from './Button.astro';
   </div>
 
   <div class="field field--half">
-    <label for="phone">Phone <span class="field__optional">(optional)</span></label>
+    <label for="phone">
+      Phone <span class="field__optional">(optional)</span>
+    </label>
     <input
       id="phone"
       name="phone"
@@ -62,14 +64,18 @@ import Button from './Button.astro';
     <p class="field__error" id="phone-error" hidden></p>
   </div>
 
-  <div class="field field--half">
-    <label for="role">I am…</label>
-    <select id="role" name="role" required>
-      <option value="" selected disabled>Please choose</option>
-      {roles.map((role) => <option value={role}>{role}</option>)}
-    </select>
+  <fieldset class="field field--choice" data-field="role">
+    <legend>I am…</legend>
+    <div class="choices">
+      {roles.map((role) => (
+        <label class="choice">
+          <input type="radio" name="role" value={role} required />
+          <span>{role}</span>
+        </label>
+      ))}
+    </div>
     <p class="field__error" id="role-error" hidden></p>
-  </div>
+  </fieldset>
 
   <div class="field">
     <label for="message">Tell me about the business or opportunity</label>
@@ -94,7 +100,9 @@ import Button from './Button.astro';
 </form>
 
 <div class="contact-form__success" data-contact-success hidden tabindex="-1">
-  <p class="contact-form__success-title">Thank you. I'll be in touch within a working day or two.</p>
+  <p class="contact-form__success-title">
+    Thank you. I'll be in touch within a working day or two.
+  </p>
 </div>
 
 <script>
@@ -110,13 +118,21 @@ import Button from './Button.astro';
     const ts = form.querySelector<HTMLInputElement>('[data-ts]');
     if (ts) ts.value = String(Date.now());
 
-    type FieldEl = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
-    const fieldEl = (name: string) => form.elements.namedItem(name) as FieldEl | null;
+    /**
+     * The element that carries a field's invalid state. For the radio group that is
+     * the fieldset (marked data-field); for everything else, the control itself.
+     */
+    const fieldEl = (name: string): HTMLElement | null =>
+      form.querySelector<HTMLElement>(`[data-field="${name}"]`) ??
+      (form.elements.namedItem(name) as HTMLElement | null);
+    /** Where focus goes when the field is invalid: the control, or a group's first option. */
+    const focusEl = (el: HTMLElement): HTMLElement =>
+      el.matches('input, select, textarea') ? el : (el.querySelector<HTMLElement>('input') ?? el);
     const errorEl = (name: string) => form.querySelector<HTMLElement>(`#${name}-error`);
 
     /** Renders inline errors, focuses the first invalid field, returns whether any exist. */
     const showErrors = (errors: ContactErrors): boolean => {
-      const invalid: FieldEl[] = [];
+      const invalid: HTMLElement[] = [];
       for (const name of contactFields) {
         const input = fieldEl(name);
         const error = errorEl(name);
@@ -132,7 +148,7 @@ import Button from './Button.astro';
           input.removeAttribute('aria-describedby');
         }
       }
-      invalid[0]?.focus();
+      if (invalid[0]) focusEl(invalid[0]).focus();
       return invalid.length > 0;
     };
 
@@ -151,7 +167,7 @@ import Button from './Button.astro';
 
     // Clear a field's error as soon as the person edits it.
     for (const name of contactFields) {
-      // 'change' as well, because a <select> does not fire 'input' in every browser.
+      // 'change' as well, because radio buttons do not fire 'input' in every browser.
       const clear = () => {
         const error = errorEl(name);
         if (error && !error.hidden) showErrors({});
@@ -221,8 +237,7 @@ import Button from './Button.astro';
     font-size: var(--text-sm);
   }
 
-  .field input,
-  .field select,
+  .field input:not([type='radio']),
   .field textarea {
     width: 100%;
     min-height: 3.25rem;
@@ -238,14 +253,68 @@ import Button from './Button.astro';
     min-height: 9rem;
   }
 
-  /* Native select with the platform arrow replaced, so it matches the inputs. */
-  .field select {
-    appearance: none;
-    padding-right: 2.75rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231c2532' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 1rem center;
+  /* "I am…": three native radios styled as tiles, one tap to choose. */
+  .field--choice {
+    border: 0;
+    padding: 0;
+    min-width: 0;
+  }
+
+  .field--choice legend {
+    padding: 0;
+    margin-bottom: var(--space-xs);
+    font-weight: 600;
+    font-size: var(--text-sm);
+  }
+
+  .choices {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 3.25rem;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    background: #fff;
     cursor: pointer;
+    transition:
+      border-color var(--duration-fast) ease,
+      background-color var(--duration-fast) ease;
+  }
+
+  .choice:hover {
+    border-color: var(--color-text);
+  }
+
+  .choice:has(input:checked) {
+    border-color: var(--color-ink);
+    background: var(--navy-50);
+  }
+
+  .choice:has(input:focus-visible) {
+    box-shadow: var(--focus-ring);
+  }
+
+  .choice input {
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    accent-color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  .choice input:focus-visible {
+    box-shadow: none;
+  }
+
+  .field--choice[aria-invalid='true'] .choice {
+    border-color: var(--color-error);
   }
 
   .field__optional {
@@ -253,14 +322,12 @@ import Button from './Button.astro';
     color: var(--color-muted);
   }
 
-  .field input:hover,
-  .field select:hover,
+  .field input:not([type='radio']):hover,
   .field textarea:hover {
     border-color: var(--color-text);
   }
 
-  .field input:focus-visible,
-  .field select:focus-visible,
+  .field input:not([type='radio']):focus-visible,
   .field textarea:focus-visible {
     border-color: var(--color-accent);
     box-shadow: 0 0 0 3px rgb(var(--shadow-color) / 0.18);
@@ -348,6 +415,10 @@ import Button from './Button.astro';
 
     .field--half {
       grid-column: span 1;
+    }
+
+    .choices {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 </style>
