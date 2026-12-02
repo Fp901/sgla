@@ -2,13 +2,15 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Button from '@components/Button.astro';
 import ContactForm from '@components/ContactForm.astro';
+import { Image } from 'astro:assets';
 import { site } from '@data/site';
+import headshot from '../assets/francois-pretorius.jpg';
 import { organisation, website } from '@lib/structured-data';
 
 const criteria = [
   'B2B services with contracted, repeat or recurring revenue',
   'Building services and compliance: HVAC and refrigeration, fire and security, electrical, drainage, facilities maintenance or hygiene services',
-  'A trading history of five years or more and a settled team',
+  'Typically 5 to 15 staff, with a trading history of five years or more and a settled team',
   'An owner looking to retire or step back, including franchise resales',
   'Based in England, with a preference for the East and South East',
 ];
@@ -22,17 +24,40 @@ const principles = [
   {
     lead: 'Funded.',
     short: 'Privately funded',
-    text: 'The purchase is privately funded with no external finance requirement, so there is no lender process holding up a deal.',
+    text: 'The purchase is privately funded with no external finance requirement, so there is no lender process holding up a deal. Proof of funds is available once an NDA is in place.',
   },
   {
     lead: 'Direct.',
     short: 'Direct',
-    text: 'You deal with the person making the decision and the person who will run the business, and I aim to give a clear answer quickly.',
+    text: 'You deal with the person making the decision and the person who will run the business, and you get an initial yes or no within five working days of sending information.',
   },
   {
     lead: 'Hands-on and long term.',
     short: 'Long term',
     text: 'I am not buying to break a business up or sell it on. I will be there day to day, looking after the team, customers and reputation you have built.',
+  },
+];
+
+const steps = [
+  {
+    title: 'A first conversation',
+    text: 'A call or a meeting, in confidence and with no paperwork needed.',
+  },
+  {
+    title: 'NDA',
+    text: 'I sign a non-disclosure agreement before you share anything sensitive.',
+  },
+  {
+    title: 'Initial review',
+    text: 'An initial yes or no within five working days of receiving information.',
+  },
+  {
+    title: 'Indicative offer',
+    text: 'Within two weeks of meeting you, followed by heads of terms and due diligence with my solicitor and accountant.',
+  },
+  {
+    title: 'Handover',
+    text: 'A paid handover of typically three to six months, tailored to you: full-time at first, tapering off. For franchise resales, I work within the franchisor’s own handover process.',
   },
 ];
 ---
@@ -45,7 +70,7 @@ const principles = [
 >
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero__inner">
-      <p class="eyebrow">SGLA Ltd</p>
+      <p class="eyebrow">Building services &amp; compliance · England</p>
       <h1 id="hero-title" class="hero__title">
         Looking to buy, and run, one good business.
       </h1>
@@ -53,6 +78,24 @@ const principles = [
         SGLA Ltd is the company through which I am acquiring an established UK business in building
         services or compliance. I will run it myself as managing director, keep the team and the
         name in place, and work with the current owner on a proper handover.
+      </p>
+      <p class="byline">
+        {/* Decorative: the name sits right beside it. */}
+        <Image
+          src={headshot}
+          alt=""
+          width={64}
+          height={64}
+          densities={[1, 2]}
+          class="byline__photo"
+          loading="eager"
+        />
+        <span>
+          <strong>{site.founder.name}</strong>
+          <span class="muted">
+            {site.founder.jobTitle}, {site.name}
+          </span>
+        </span>
       </p>
       <Button href="#contact" size="lg" arrow="down" event="cta_hero" class="hero__cta">
         Get in touch
@@ -97,6 +140,45 @@ const principles = [
           </li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <section class="section split section--flush-top" aria-labelledby="process-title">
+    <div class="container split__inner split__inner--ruled">
+      <h2 id="process-title" class="split__title">
+        What happens next
+      </h2>
+      <ol class="split__body rule-list steps" role="list">
+        {steps.map((step) => (
+          <li>
+            <strong>{step.title}</strong>
+            <span>{step.text}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section split section--flush-top" aria-labelledby="about-title">
+    <div class="container split__inner split__inner--ruled">
+      <h2 id="about-title" class="split__title">
+        About me
+      </h2>
+      <div class="split__body about">
+        <p>
+          I co-founded and ran a hospitality business in Bury St Edmunds, Lucy’s Larder Ltd (trading
+          as Lucy’s Pizzeria), for five years, with responsibility for staff, suppliers, pricing and
+          P&amp;L. I sold it in 2024.
+        </p>
+        <p>
+          I hold a degree in Computer Science and Cybersecurity from the University of Suffolk
+          (2025), with a focus on systems, scheduling and reporting.
+        </p>
+        <p>
+          I am now acquiring one established B2B services business to run personally as managing
+          director.
+        </p>
+      </div>
     </div>
   </section>
 
@@ -168,6 +250,30 @@ const principles = [
     max-width: 36em;
     margin-top: var(--space-xs);
     color: var(--color-text);
+  }
+
+  .byline {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-top: var(--space-xs);
+    line-height: 1.35;
+  }
+
+  .byline > span {
+    display: grid;
+  }
+
+  .byline :global(.byline__photo) {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: none;
+  }
+
+  .byline .muted {
+    font-size: var(--text-sm);
   }
 
   .hero :global(.hero__cta) {
@@ -267,18 +373,50 @@ const principles = [
     background: var(--color-accent);
   }
 
-  .principles li {
+  .principles li,
+  .steps li {
     display: grid;
     gap: var(--space-2xs);
     padding-block: var(--space-md);
   }
 
-  .principles strong {
+  .principles strong,
+  .steps strong {
     font-weight: 600;
     color: var(--color-ink);
   }
 
-  .principles span {
+  .principles span,
+  .steps span {
+    max-width: 36em;
+  }
+
+  /* Numbered in the accent colour, aligned on a hanging indent. */
+  .steps {
+    counter-reset: step;
+  }
+
+  .steps li {
+    counter-increment: step;
+    padding-left: 2.5rem;
+  }
+
+  .steps li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: var(--space-md);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: var(--leading-body);
+    color: var(--color-accent);
+  }
+
+  .about {
+    display: grid;
+    gap: var(--space-sm);
+    font-size: var(--text-lg);
     max-width: 36em;
   }
 
