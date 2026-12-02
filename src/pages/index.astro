@@ -16,18 +16,22 @@ const criteria = [
 const principles = [
   {
     lead: 'Confidential.',
+    short: 'Confidential',
     text: 'Conversations stay private, and I am happy to sign an NDA at the outset.',
   },
   {
     lead: 'Funded.',
+    short: 'Privately funded',
     text: 'The purchase is privately funded with no external finance requirement, so there is no lender process holding up a deal.',
   },
   {
     lead: 'Direct.',
+    short: 'Direct',
     text: 'You deal with the person making the decision and the person who will run the business, and I aim to give a clear answer quickly.',
   },
   {
     lead: 'Hands-on and long term.',
+    short: 'Long term',
     text: 'I am not buying to break a business up or sell it on. I will be there day to day, looking after the team, customers and reputation you have built.',
   },
 ];
@@ -42,7 +46,9 @@ const principles = [
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero__inner">
       <p class="eyebrow">SGLA Ltd</p>
-      <h1 id="hero-title" class="hero__title">Looking to buy, and run, one good business.</h1>
+      <h1 id="hero-title" class="hero__title">
+        Looking to buy, and run, one good business.
+      </h1>
       <p class="lede hero__lede">
         SGLA Ltd is the company through which I am acquiring an established UK business in building
         services or compliance. I will run it myself as managing director, keep the team and the
@@ -51,19 +57,28 @@ const principles = [
       <Button href="#contact" size="lg" arrow="down" event="cta_hero" class="hero__cta">
         Get in touch
       </Button>
+      <ul class="hero__facts" role="list" aria-label="How I work with sellers, in brief">
+        {principles.map((item) => (
+          <li>{item.short}</li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  <section class="section split" aria-labelledby="criteria-title">
-    <div class="container split__inner">
-      <h2 id="criteria-title" class="split__title">What I am looking for</h2>
+  <section class="section split section--flush-top" aria-labelledby="criteria-title">
+    <div class="container split__inner split__inner--ruled">
+      <h2 id="criteria-title" class="split__title">
+        What I am looking for
+      </h2>
       <div class="split__body">
         <p class="split__intro">
           An owner-managed business that is established, profitable and well regarded by its
           customers, ideally:
         </p>
-        <ul class="criteria" role="list">
-          {criteria.map((item) => <li>{item}</li>)}
+        <ul class="rule-list criteria" role="list">
+          {criteria.map((item) => (
+            <li>{item}</li>
+          ))}
         </ul>
       </div>
     </div>
@@ -71,11 +86,14 @@ const principles = [
 
   <section class="section split section--flush-top" aria-labelledby="sellers-title">
     <div class="container split__inner split__inner--ruled">
-      <h2 id="sellers-title" class="split__title">How I work with sellers</h2>
-      <ul class="split__body principles" role="list">
+      <h2 id="sellers-title" class="split__title">
+        How I work with sellers
+      </h2>
+      <ul class="split__body rule-list principles" role="list">
         {principles.map((item) => (
           <li>
-            <strong>{item.lead}</strong> {item.text}
+            <strong>{item.lead}</strong>
+            <span>{item.text}</span>
           </li>
         ))}
       </ul>
@@ -84,11 +102,13 @@ const principles = [
 
   <section class="section split theme-dark" aria-labelledby="advisers-title">
     <div class="container split__inner">
-      <h2 id="advisers-title" class="split__title">For brokers and advisers</h2>
+      <h2 id="advisers-title" class="split__title">
+        For brokers and advisers
+      </h2>
       <p class="split__body lede advisers__copy">
         If you represent an owner whose business fits the profile above, I would be glad to hear
-        from you. I respond to every introduction and can move to NDA and information review
-        without delay.
+        from you. I respond to every introduction and can move to NDA and information review without
+        delay.
       </p>
     </div>
   </section>
@@ -96,14 +116,22 @@ const principles = [
   <section class="section contact" id="contact" aria-labelledby="contact-title">
     <div class="container split__inner">
       <div class="contact__details">
-        <h2 id="contact-title" class="split__title">Contact</h2>
+        <h2 id="contact-title" class="split__title">
+          Contact
+        </h2>
         <address>
-          <p class="contact__name">{site.founder.name}, {site.founder.jobTitle}</p>
-          <p>
-            <a href={`mailto:${site.email}`} data-event="contact_email">{site.email}</a>
+          <p class="contact__name">
+            {site.founder.name}, {site.founder.jobTitle}
           </p>
           <p>
-            <a href={`tel:${site.phone.e164}`} data-event="contact_phone">{site.phone.display}</a>
+            <a class="contact__direct" href={`mailto:${site.email}`} data-event="contact_email">
+              {site.email}
+            </a>
+          </p>
+          <p>
+            <a class="contact__direct" href={`tel:${site.phone.e164}`} data-event="contact_phone">
+              {site.phone.display}
+            </a>
           </p>
           <p class="muted">Based in Suffolk. Working across England.</p>
         </address>
@@ -135,13 +163,44 @@ const principles = [
     font-size: clamp(2.375rem, 1.5rem + 3.6vw, 4.5rem);
   }
 
+  /* The most important paragraph on the page: demoted by size, not by colour. */
   .hero__lede {
     max-width: 36em;
     margin-top: var(--space-xs);
+    color: var(--color-text);
   }
 
   .hero :global(.hero__cta) {
     margin-top: var(--space-sm);
+  }
+
+  .hero__facts {
+    list-style: none;
+    padding: var(--space-md) 0 0;
+    margin-top: var(--space-lg);
+    border-top: 1px solid var(--color-border);
+    /* Narrow screens: a tidy 2×2 rather than a ragged wrap. */
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: var(--space-xs) var(--space-lg);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+
+  /* One line with separators once it fits. */
+  @media (min-width: 30em) {
+    .hero__facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+    }
+
+    .hero__facts li + li::before {
+      content: '·';
+      margin-right: var(--space-md);
+      color: var(--color-border-strong);
+    }
   }
 
   /* ---------- Heading-left, content-right sections ---------- */
@@ -157,9 +216,11 @@ const principles = [
     grid-column: span 12;
   }
 
+  /* Hairline drawn inside the gutters, so it lines up with the text, not the viewport. */
   .split__inner--ruled {
     padding-top: var(--space-2xl);
-    border-top: 1px solid var(--color-border);
+    background: linear-gradient(var(--color-border), var(--color-border)) top center /
+      calc(100% - 2 * var(--gutter)) 1px no-repeat;
   }
 
   .split__title {
@@ -172,23 +233,26 @@ const principles = [
     max-width: 34em;
   }
 
-  .criteria,
-  .principles {
+  /* Hairline-ruled list shared by the criteria and the seller principles. */
+  .rule-list {
     list-style: none;
     padding: 0;
     display: grid;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .rule-list li {
+    position: relative;
+    padding-block: var(--space-sm);
+    border-bottom: 1px solid var(--color-border);
   }
 
   .criteria {
     margin-top: var(--space-lg);
-    border-top: 1px solid var(--color-border);
   }
 
   .criteria li {
-    position: relative;
-    padding: var(--space-sm) 0 var(--space-sm) 1.75rem;
-    border-bottom: 1px solid var(--color-border);
-    max-width: 40em;
+    padding-left: 1.75rem;
   }
 
   /* The brand stop from the wordmark, as a quiet bullet. */
@@ -203,17 +267,19 @@ const principles = [
     background: var(--color-accent);
   }
 
-  .principles {
-    gap: var(--space-lg) var(--grid-gap);
-  }
-
   .principles li {
-    max-width: 30em;
+    display: grid;
+    gap: var(--space-2xs);
+    padding-block: var(--space-md);
   }
 
   .principles strong {
     font-weight: 600;
     color: var(--color-ink);
+  }
+
+  .principles span {
+    max-width: 36em;
   }
 
   .advisers__copy {
@@ -235,11 +301,20 @@ const principles = [
     margin-bottom: var(--space-xs);
   }
 
-  .contact address a {
+  /* Brokers mostly email or phone: these are the section's focal point. */
+  .contact__direct {
     display: inline-block;
-    padding-block: 0.3rem;
-    font-size: var(--text-lg);
-    color: var(--color-accent-strong);
+    padding-block: 0.35rem;
+    font-size: var(--text-xl);
+    font-weight: 600;
+    letter-spacing: var(--tracking-snug);
+    color: var(--color-ink);
+    text-decoration-color: transparent;
+    overflow-wrap: anywhere;
+  }
+
+  .contact__direct:hover {
+    color: var(--color-accent);
     text-decoration-color: currentColor;
   }
 
@@ -254,14 +329,10 @@ const principles = [
     background: #fff;
   }
 
+  /* Sits under the section's h2, so it reads as a label for the card, not a rival title. */
   .contact__form-title {
     margin-bottom: var(--space-lg);
-  }
-
-  @media (min-width: 48em) {
-    .principles {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    font-size: var(--text-lg);
   }
 
   @media (min-width: 64em) {
