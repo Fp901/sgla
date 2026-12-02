@@ -1,90 +1,39 @@
-/** Business facts used across the site. Change once, update everywhere. */
+/** Company facts used across the site. Change once, update everywhere. */
 export const site = {
-  name: 'SGLA',
+  name: 'SGLA Ltd',
   url: 'https://sgla.co.uk',
-  tagline: 'Websites built properly. Without the agency.',
+  title: 'SGLA Ltd | Acquiring an established UK services business',
   description:
-    'Fast, modern websites for independent businesses. Custom-built, performance-focused websites that you actually own.',
-  /**
-   * Where enquiries end up. Deliberately NOT rendered anywhere on the site:
-   * contact goes through the form so the address stays off public pages.
-   */
+    'SGLA Ltd is the company through which Francois Pretorius is acquiring an established UK B2B services business in building services or compliance, to run personally for the long term.',
+  /** Short line used on the OG image alt text and the web manifest. */
+  tagline: 'Acquiring an established UK services business',
   email: 'francois@sgla.co.uk',
-  location: 'Bury St Edmunds, Suffolk',
-  /** Public profiles, used for structured data (sameAs) entity linking. */
-  profiles: {
-    linkedin: 'https://www.linkedin.com/in/francois--pretorius',
+  phone: {
+    display: '07727 995887',
+    /** E.164, used for tel: links and structured data. */
+    e164: '+447727995887',
   },
-  /**
-   * Registered company. Used for structured data only. The registered office
-   * address is deliberately not published here: it is on the public register,
-   * but it does not need repeating on the website.
-   */
+  /** Town-level only. No street address is published anywhere on the site. */
+  location: {
+    locality: 'Bury St Edmunds',
+    region: 'Suffolk',
+    country: 'GB',
+  },
   company: {
     legalName: 'SGLA LTD',
     number: '16758759',
     incorporated: '2025-10-02',
+    jurisdiction: 'England and Wales',
     url: 'https://find-and-update.company-information.service.gov.uk/company/16758759',
+    /**
+     * Registered office shown in the footer as "Registered office: …".
+     * Leave empty to show nothing. Set it (for example to a virtual office
+     * address) and the footer line appears on every page.
+     */
+    registeredOffice: '',
   },
-  founder: 'Francois Pretorius',
-  /** Primary conversion action. Used for every main CTA. */
-  cta: {
-    label: 'Show me your website',
-    href: '/contact',
-  },
-} as const;
-
-export const pricing = {
-  standard: {
-    name: 'SGLA Website',
-    price: '£1,795',
-    timeline: '2–3 weeks',
-    includes: [
-      '5–8 pages',
-      'Custom design',
-      'Responsive development',
-      'Performance optimisation',
-      'Contact forms',
-      'SEO foundations',
-      'Analytics',
-      'Redirects',
-      'Deployment',
-      'Full handover',
-    ],
-  },
-  larger: {
-    price: '£2,495',
-  },
-  care: {
-    name: 'SGLA Care',
-    price: '£79',
-    period: 'month',
-    includes: [
-      'Hosting management',
-      'Updates',
-      'Technical maintenance',
-      'Small content changes',
-      'Support',
-    ],
+  founder: {
+    name: 'Francois Pretorius',
+    jobTitle: 'Managing Director',
   },
 } as const;
-
-export const navigation = {
-  main: [
-    { label: 'Work', href: '/work' },
-    { label: 'Services', href: '/services' },
-    { label: 'About', href: '/about' },
-  ],
-  footer: [
-    { label: 'Work', href: '/work' },
-    { label: 'Services', href: '/services' },
-    { label: 'About', href: '/about' },
-    { label: 'Contact', href: '/contact' },
-  ],
-  legal: [
-    { label: 'Privacy', href: '/privacy' },
-    { label: 'Terms', href: '/terms' },
-  ],
-} as const;
-
-export type NavItem = { label: string; href: string };

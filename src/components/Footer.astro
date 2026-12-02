@@ -1,58 +1,22 @@
 ---
-import { site, navigation } from '@data/site';
+import { site } from '@data/site';
 import Logo from './Logo.astro';
-import Button from './Button.astro';
 
-const year = new Date().getFullYear();
+const { company } = site;
 ---
 
 <footer class="footer">
   <div class="container footer__inner">
-    <div class="footer__brand">
-      <a href="/" class="footer__logo" aria-label={`${site.name} home`}>
-        <Logo height="1.6rem" />
-      </a>
-      <p class="footer__tagline">
-        Websites built properly.
-        <br />
-        Without the agency.
-      </p>
-      <p class="footer__location muted">
-        Based in {site.location}. Working with independent businesses across the UK.
-      </p>
-    </div>
-
-    <nav class="footer__nav" aria-label="Footer">
-      <ul>
-        {navigation.footer.map((item) => (
-          <li>
-            <a href={item.href}>{item.label}</a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-
-    <div class="footer__contact">
-      <p class="eyebrow">Get in touch</p>
-      <p class="footer__contact-copy muted">
-        Send your current site over and I'll tell you what I'd change.
-      </p>
-      <Button href={site.cta.href} event="cta_footer">
-        {site.cta.label}
-      </Button>
-    </div>
+    <a href="/" class="footer__logo" aria-label={`${site.name} home`}>
+      <Logo height="1.35rem" />
+    </a>
 
     <div class="footer__legal">
       <p class="muted">
-        © {site.name} {year}
+        © 2026 {site.name}. Registered in {company.jurisdiction}, company number {company.number}.
+        {company.registeredOffice && <>Registered office: {company.registeredOffice}.</>}
       </p>
-      <ul>
-        {navigation.legal.map((item) => (
-          <li>
-            <a href={item.href}>{item.label}</a>
-          </li>
-        ))}
-      </ul>
+      <a href="/privacy">Privacy</a>
     </div>
   </div>
 </footer>
@@ -66,15 +30,7 @@ const year = new Date().getFullYear();
 
   .footer__inner {
     display: grid;
-    gap: var(--space-xl) var(--grid-gap);
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-
-  .footer__brand {
-    grid-column: span 12;
-    display: grid;
-    gap: var(--space-md);
-    align-content: start;
+    gap: var(--space-lg);
   }
 
   .footer__logo {
@@ -85,93 +41,27 @@ const year = new Date().getFullYear();
     text-decoration: none;
   }
 
-  .footer__tagline {
-    font-size: var(--text-lg);
-    font-weight: 600;
-    letter-spacing: var(--tracking-snug);
-    line-height: 1.25;
-  }
-
-  .footer__location {
-    max-width: 28em;
-  }
-
-  .footer__nav {
-    grid-column: span 6;
-  }
-
-  /* Full width on small screens: the CTA button needs the room. */
-  .footer__contact {
-    grid-column: span 12;
-  }
-
-  .footer ul {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: 0;
-  }
-
-  .footer__nav a,
-  .footer__legal a {
-    display: inline-block;
-    padding-block: 0.55rem;
-  }
-
-  .footer a:not(.footer__logo) {
-    text-decoration: none;
-  }
-
-  .footer a:not(.footer__logo):hover {
-    color: var(--color-accent);
-  }
-
-  .footer__contact {
-    display: grid;
-    gap: var(--space-sm);
-    align-content: start;
-    justify-items: start;
-  }
-
-  .footer__contact-copy {
-    max-width: 24em;
-  }
-
-  .footer__contact :global(.button) {
-    justify-self: start;
-  }
-
   .footer__legal {
-    grid-column: span 12;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: var(--space-md);
-    padding-top: var(--space-lg);
-    border-top: 1px solid var(--color-border);
-    color: var(--color-muted);
-  }
-
-  .footer__legal ul {
-    display: flex;
-    gap: var(--space-md);
-  }
-
-  .footer__legal {
+    align-items: baseline;
+    gap: var(--space-sm) var(--space-md);
     padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border);
   }
 
-  @media (min-width: 48em) {
-    .footer__brand {
-      grid-column: span 5;
-    }
+  .footer__legal p {
+    max-width: 48em;
+  }
 
-    .footer__nav {
-      grid-column: 7 / span 2;
-    }
+  .footer__legal a {
+    display: inline-block;
+    padding-block: 0.55rem;
+    text-decoration: none;
+  }
 
-    .footer__contact {
-      grid-column: 9 / span 4;
-    }
+  .footer__legal a:hover {
+    color: var(--color-accent);
   }
 </style>

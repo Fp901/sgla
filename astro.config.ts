@@ -15,7 +15,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Keep noindex pages out of the sitemap.
-      filter: (page) => !/\/(404|thanks)$/.test(page),
+      filter: (page) => !/\/404$/.test(page),
     }),
   ],
   fonts: [
