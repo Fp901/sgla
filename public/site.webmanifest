@@ -1,7 +1,14 @@
 {
-  "name": "SGLA",
+  "name": "SGLA Ltd",
   "short_name": "SGLA",
-  "icons": [{ "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }],
+  "description": "SGLA Ltd is acquiring an established UK B2B services business in building services or compliance, to run personally for the long term.",
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
   "theme_color": "#002966",
   "background_color": "#f7f6f2",
   "display": "browser"

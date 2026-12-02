@@ -1,7 +1,7 @@
 ---
-/** Simple prose layout for privacy/terms. Content is slotted in as plain HTML. */
+/** Simple prose layout for the privacy notice. Content is slotted in as plain HTML. */
 import BaseLayout from './BaseLayout.astro';
-import PageIntro from '@components/PageIntro.astro';
+import SectionHeading from '@components/SectionHeading.astro';
 
 interface Props {
   title: string;
@@ -14,17 +14,17 @@ const { title, description, heading, updated } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description}>
-  <PageIntro eyebrow="Legal">
-    {heading}
-    <p slot="lede">Last updated {updated}.</p>
-  </PageIntro>
-
-  <section class="section legal">
+  <div class="legal-intro">
     <div class="container">
-      <div class="legal__notice" role="note">
-        <strong>Draft.</strong> This wording describes how the site actually works but has not been
-        reviewed by a solicitor. Replace or confirm it before launch.
-      </div>
+      <SectionHeading level={1} eyebrow="Legal" narrow>
+        {heading}
+        <p slot="lede">Last updated: {updated}</p>
+      </SectionHeading>
+    </div>
+  </div>
+
+  <section class="legal">
+    <div class="container">
       <div class="prose legal__body">
         <slot />
       </div>
@@ -33,21 +33,23 @@ const { title, description, heading, updated } = Astro.props;
 </BaseLayout>
 
 <style>
-  .legal {
-    padding-top: var(--space-xl);
+  .legal-intro {
+    padding-top: clamp(3.5rem, 2rem + 6vw, 7rem);
   }
 
-  .legal__notice {
-    max-width: 62ch;
-    margin-bottom: var(--space-xl);
-    padding: var(--space-sm) var(--space-md);
-    border: 1px dashed var(--color-border-strong);
-    border-radius: var(--radius-md);
-    font-size: var(--text-sm);
-    color: var(--color-muted);
+  .legal-intro :global(h1) {
+    font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  }
+
+  .legal {
+    padding-bottom: var(--space-2xl);
   }
 
   .legal__body {
     font-size: var(--text-base);
+  }
+
+  .legal__body > :global(h2:first-child) {
+    margin-top: 0;
   }
 </style>

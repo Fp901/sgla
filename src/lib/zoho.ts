@@ -12,7 +12,7 @@ import {
   ZOHO_CLIENT_SECRET,
   ZOHO_REFRESH_TOKEN,
 } from 'astro:env/server';
-import { normaliseWebsite, type ContactPayload } from './contact';
+import type { ContactPayload } from './contact';
 
 export const zohoConfigured = Boolean(ZOHO_CLIENT_ID && ZOHO_CLIENT_SECRET && ZOHO_REFRESH_TOKEN);
 
@@ -56,6 +56,14 @@ async function getAccessToken(): Promise<string> {
   return cachedToken.value;
 }
 
+/**
+ * The Lead's Description. Role has no standard Lead field (and Lead_Source must
+ * stay "Web Form" for the notification workflow), so it leads the free text.
+ */
+function describeEnquiry(values: ContactPayload): string {
+  return [`Role: ${values.role}`, '', values.message].join('\n');
+}
+
 /** Zoho requires Last_Name, so the trailing word becomes the surname. */
 function splitName(full: string): { first?: string; last: string } {
   const parts = full.trim().split(/\s+/);
@@ -95,10 +103,12 @@ async function addNoteToLead(leadId: string, values: ContactPayload, token: stri
     data: [
       {
         Parent_Id: { module: { api_name: 'Leads' }, id: leadId },
-        Note_Title: 'New website enquiry',
-        Note_Content: [`Website: ${normaliseWebsite(values.website)}`, '', values.message].join(
-          '\n',
-        ),
+        Note_Title: 'New enquiry from sgla.co.uk',
+        Note_Content: [
+          `Company or firm: ${values.business}`,
+          ...(values.phone ? [`Phone: ${values.phone}`] : []),
+          describeEnquiry(values),
+        ].join('\n'),
       },
     ],
   });
@@ -124,8 +134,8 @@ export async function createLead(values: ContactPayload): Promise<LeadOutcome> {
         Last_Name: last,
         Company: values.business,
         Email: values.email,
-        Website: normaliseWebsite(values.website),
-        Description: values.message,
+        ...(values.phone ? { Phone: values.phone } : {}),
+        Description: describeEnquiry(values),
         Lead_Source: 'Web Form',
       },
     ],

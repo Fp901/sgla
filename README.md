@@ -1,8 +1,11 @@
 # SGLA (sgla.co.uk)
 
-Marketing website for SGLA. Astro 7, TypeScript, plain CSS, deployed on Vercel.
+One-page site for SGLA Ltd, the company through which Francois Pretorius is acquiring an
+established UK B2B services business. Astro 7, TypeScript, plain CSS, deployed on Vercel.
 
-> **Websites built properly. Without the agency.**
+Public routes: `/` (the one-pager, with the enquiry form in `#contact`), `/privacy` and the 404.
+The old service-site routes (`/work`, `/services`, `/about`, `/contact`, `/terms`, `/thanks`)
+301 to `/` via `vercel.json`.
 
 ## Stack
 
@@ -13,7 +16,6 @@ Marketing website for SGLA. Astro 7, TypeScript, plain CSS, deployed on Vercel.
 | Styling | Plain CSS with custom properties | No framework; tokens live in `src/styles/global.css` |
 | Colour | Navy ramp generated from `#002966` | Tailwind-style 50, 950 steps, built in OKLCH so the steps are perceptually even |
 | Fonts | Inter via Astro's Fonts API | Downloaded at build, self-hosted, subset to latin, preloaded |
-| Images | `astro:assets` + sharp | Responsive `srcset`, WebP, dimensions set (no layout shift) |
 | Form handling | Zoho CRM REST API via `fetch` | No SDK dependency; creates a Lead, secrets stay server-side |
 | Analytics | Vercel Web Analytics | Cookieless; one script, production only |
 | Hosting | Vercel | Git-connected: `main` → production, other branches → previews |
@@ -44,22 +46,23 @@ logged form submissions when no API key is set).
 
 ```
 src/
-├── components/     Reusable UI (Button, Header, Footer, Hero, Pillars, ProblemSection,
-│                   SolutionSection, ProjectCard, OwnershipSection, Process, PricingCard,
-│                   CarePlan, FAQ, ContactForm, FinalCTA, SectionHeading, PageIntro, Seo, Arrow)
+├── components/     Button, Header, Footer, ContactForm, SectionHeading, Logo, Seo, Arrow
 ├── layouts/        BaseLayout (head, header, footer, analytics) and LegalLayout
-├── pages/          One file per route + api/contact.ts
-├── data/           site.ts (business facts, pricing, nav), projects.ts, faq.ts
-├── lib/            contact.ts (shared validation), structured-data.ts (JSON-LD)
-├── styles/         global.css, design tokens, reset, layout primitives
-└── assets/work/    Project screenshots (processed by astro:assets)
+├── pages/          index.astro, privacy.astro, 404.astro + api/contact.ts
+├── data/           site.ts (company facts)
+├── lib/            contact.ts (shared validation), zoho.ts (CRM client), structured-data.ts (JSON-LD)
+└── styles/         global.css, design tokens, reset, layout primitives
 public/             favicon, OG image, robots.txt, manifest
 ```
 
-### Changing business facts
+### Changing company facts
 
-Prices, email, location, nav and CTA copy all live in `src/data/site.ts`. FAQ copy is in
-`src/data/faq.ts`. Change them once and every page updates.
+Email, phone, company number, title and description live in `src/data/site.ts`. Change them once
+and every page, the footer and the JSON-LD update.
+
+**Registered office.** No street address is published anywhere. To add one (for example a virtual
+office), set `site.company.registeredOffice` in `src/data/site.ts`; the footer then shows
+`Registered office: …` on every page. Leave it empty to show nothing.
 
 ### Logo
 
@@ -82,12 +85,6 @@ Greys are not neutral: text, muted text, borders and surfaces all carry a little
 so they read as one family. Every text/background pair on every page was measured at WCAG AA or
 better.
 
-### Adding a project
-
-1. Put a screenshot in `src/assets/work/` (1600×1000 works well).
-2. Import it in `src/data/projects.ts` and add an entry. Only real, launched work, no invented case studies.
-3. The homepage shows the first three; `/work` shows all.
-
 ## Environment variables
 
 | Variable | Required | Purpose |
@@ -105,8 +102,13 @@ All of these are server-only (`astro:env/server`) and never reach the browser.
 
 ## Contact form
 
-- Progressive: works as a plain HTML POST without JavaScript (server redirects to `/thanks`),
-  and with JavaScript validates inline and shows success/error states in place.
+- Fields: `name`, `business` (labelled "Company or firm"), `email`, `phone` (optional), `role`
+  ("I am…": owner / broker or adviser / other) and `message`.
+- CRM mapping (Leads): name → `First_Name`/`Last_Name`, `business` → `Company`, `email` → `Email`,
+  `phone` → `Phone`, and `Description` = `Role: <role>` followed by the message. `Lead_Source`
+  stays `Web Form` so the notification workflow keeps firing.
+- Progressive: works as a plain HTML POST without JavaScript (the server answers with a short
+  confirmation page), and with JavaScript validates inline and shows success/error states in place.
 - Validation rules are shared between browser and server in `src/lib/contact.ts`; the server check is authoritative.
 - Spam: honeypot field + minimum fill time. Bot submissions get a fake "success" so they learn nothing.
 - Astro's built-in CSRF origin check rejects cross-site POSTs.
@@ -185,5 +187,5 @@ an enquiry is never lost either way.
 ## Known notes
 
 - `npm audit` reports `path-to-regexp` via `@vercel/routing-utils`, a build-time dependency of the Vercel adapter. It does not ship to the browser or run at request time; it will clear when Vercel updates their package.
-- `/privacy` and `/terms` describe how the site actually works but are marked as drafts and have not been reviewed by a solicitor.
-- `/about` has a clearly marked placeholder for François's background paragraph.
+- `/privacy` describes how the site and enquiries are actually handled but has not been reviewed by a solicitor.
+- If the build logs `Could not fetch from fonts.googleapis.com` on a network with broken IPv6, run it with `NODE_OPTIONS=--dns-result-order=ipv4first`.

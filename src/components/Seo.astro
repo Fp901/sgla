@@ -14,7 +14,7 @@ export interface SeoProps {
   image?: string;
   imageAlt?: string;
   type?: 'website' | 'article';
-  /** Set true on pages that shouldn't be indexed (404, thank-you states). */
+  /** Set true on pages that shouldn't be indexed (the 404). Also drops the canonical. */
   noindex?: boolean;
   /** JSON-LD objects, serialised safely. */
   structuredData?: Record<string, unknown>[];
@@ -44,7 +44,7 @@ const jsonLd = structuredData.map((item) => JSON.stringify(item).replace(/</g, '
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonicalUrl} />
+{!noindex && <link rel="canonical" href={canonicalUrl} />}
 {noindex && <meta name="robots" content="noindex, nofollow" />}
 
 <meta property="og:type" content={type} />

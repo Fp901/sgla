@@ -1,67 +1,281 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import Hero from '@components/Hero.astro';
-import Pillars from '@components/Pillars.astro';
-import ProblemSection from '@components/ProblemSection.astro';
-import SolutionSection from '@components/SolutionSection.astro';
-import SectionHeading from '@components/SectionHeading.astro';
-import ProjectCard from '@components/ProjectCard.astro';
-import OwnershipSection from '@components/OwnershipSection.astro';
-import Process from '@components/Process.astro';
-import PricingCard from '@components/PricingCard.astro';
-import CarePlan from '@components/CarePlan.astro';
-import FounderSection from '@components/FounderSection.astro';
-import FAQ from '@components/FAQ.astro';
-import FinalCTA from '@components/FinalCTA.astro';
 import Button from '@components/Button.astro';
-import { featuredProjects } from '@data/projects';
-import { faq } from '@data/faq';
+import ContactForm from '@components/ContactForm.astro';
 import { site } from '@data/site';
-import { organisation, website, faqPage } from '@lib/structured-data';
+import { organisation, website } from '@lib/structured-data';
+
+const criteria = [
+  'B2B services with contracted, repeat or recurring revenue',
+  'Building services and compliance: HVAC and refrigeration, fire and security, electrical, drainage, facilities maintenance or hygiene services',
+  'A trading history of five years or more and a settled team',
+  'An owner looking to retire or step back, including franchise resales',
+  'Based in England, with a preference for the East and South East',
+];
+
+const principles = [
+  {
+    lead: 'Confidential.',
+    text: 'Conversations stay private, and I am happy to sign an NDA at the outset.',
+  },
+  {
+    lead: 'Funded.',
+    text: 'The purchase is privately funded with no external finance requirement, so there is no lender process holding up a deal.',
+  },
+  {
+    lead: 'Direct.',
+    text: 'You deal with the person making the decision and the person who will run the business, and I aim to give a clear answer quickly.',
+  },
+  {
+    lead: 'Hands-on and long term.',
+    text: 'I am not buying to break a business up or sell it on. I will be there day to day, looking after the team, customers and reputation you have built.',
+  },
+];
 ---
 
 <BaseLayout
-  title={`${site.name} | Websites Built Properly. Without the Agency.`}
-  description="SGLA rebuilds outdated, slow or restrictive websites for independent businesses. Fast, modern websites that you actually own."
+  title={site.title}
+  description={site.description}
   canonical="/"
-  structuredData={[organisation, website, faqPage(faq)]}
+  structuredData={[organisation, website]}
 >
-  <Hero />
-  <Pillars />
-  <ProblemSection />
-  <SolutionSection />
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__inner">
+      <p class="eyebrow">SGLA Ltd</p>
+      <h1 id="hero-title" class="hero__title">Looking to buy, and run, one good business.</h1>
+      <p class="lede hero__lede">
+        SGLA Ltd is the company through which I am acquiring an established UK business in building
+        services or compliance. I will run it myself as managing director, keep the team and the
+        name in place, and work with the current owner on a proper handover.
+      </p>
+      <Button href="#contact" size="lg" arrow="down" event="cta_hero" class="hero__cta">
+        Get in touch
+      </Button>
+    </div>
+  </section>
 
-  {featuredProjects.length > 0 && (
-    <section class="section work" aria-labelledby="work-title">
-      <div class="container">
-        <SectionHeading id="work-title" eyebrow="Selected work">
-          A few things I've built.
-        </SectionHeading>
-        <div class="work-grid">
-          {featuredProjects.map((project) => (
-            <ProjectCard project={project} />
-          ))}
-        </div>
-        <div class="work__more">
-          <Button href="/work" variant="secondary">
-            See all work
-          </Button>
-        </div>
+  <section class="section split" aria-labelledby="criteria-title">
+    <div class="container split__inner">
+      <h2 id="criteria-title" class="split__title">What I am looking for</h2>
+      <div class="split__body">
+        <p class="split__intro">
+          An owner-managed business that is established, profitable and well regarded by its
+          customers, ideally:
+        </p>
+        <ul class="criteria" role="list">
+          {criteria.map((item) => <li>{item}</li>)}
+        </ul>
       </div>
-    </section>
-  )}
+    </div>
+  </section>
 
-  <OwnershipSection />
-  <FounderSection />
-  <Process />
-  <PricingCard />
-  <CarePlan />
-  <FAQ />
-  <FinalCTA />
+  <section class="section split section--flush-top" aria-labelledby="sellers-title">
+    <div class="container split__inner split__inner--ruled">
+      <h2 id="sellers-title" class="split__title">How I work with sellers</h2>
+      <ul class="split__body principles" role="list">
+        {principles.map((item) => (
+          <li>
+            <strong>{item.lead}</strong> {item.text}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section split theme-dark" aria-labelledby="advisers-title">
+    <div class="container split__inner">
+      <h2 id="advisers-title" class="split__title">For brokers and advisers</h2>
+      <p class="split__body lede advisers__copy">
+        If you represent an owner whose business fits the profile above, I would be glad to hear
+        from you. I respond to every introduction and can move to NDA and information review
+        without delay.
+      </p>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="container split__inner">
+      <div class="contact__details">
+        <h2 id="contact-title" class="split__title">Contact</h2>
+        <address>
+          <p class="contact__name">{site.founder.name}, {site.founder.jobTitle}</p>
+          <p>
+            <a href={`mailto:${site.email}`} data-event="contact_email">{site.email}</a>
+          </p>
+          <p>
+            <a href={`tel:${site.phone.e164}`} data-event="contact_phone">{site.phone.display}</a>
+          </p>
+          <p class="muted">Based in Suffolk. Working across England.</p>
+        </address>
+      </div>
+
+      <div class="split__body contact__form">
+        <h3 class="contact__form-title">Send an introduction</h3>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
-  .work__more {
-    margin-top: var(--space-xl);
+  /* ---------- Hero ---------- */
+
+  .hero {
+    padding-block: clamp(3.5rem, 2rem + 6vw, 7.5rem) clamp(3rem, 2rem + 4vw, 6rem);
+  }
+
+  .hero__inner {
+    display: grid;
+    gap: var(--space-md);
+    justify-items: start;
+  }
+
+  .hero__title {
+    max-width: 12em;
+    font-size: clamp(2.375rem, 1.5rem + 3.6vw, 4.5rem);
+  }
+
+  .hero__lede {
+    max-width: 36em;
+    margin-top: var(--space-xs);
+  }
+
+  .hero :global(.hero__cta) {
+    margin-top: var(--space-sm);
+  }
+
+  /* ---------- Heading-left, content-right sections ---------- */
+
+  .split__inner {
+    display: grid;
+    gap: var(--space-lg) var(--grid-gap);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .split__inner > * {
+    grid-column: span 12;
+  }
+
+  .split__inner--ruled {
+    padding-top: var(--space-2xl);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .split__title {
+    font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem);
+    max-width: 10em;
+  }
+
+  .split__intro {
+    font-size: var(--text-lg);
+    max-width: 34em;
+  }
+
+  .criteria,
+  .principles {
+    list-style: none;
+    padding: 0;
+    display: grid;
+  }
+
+  .criteria {
+    margin-top: var(--space-lg);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .criteria li {
+    position: relative;
+    padding: var(--space-sm) 0 var(--space-sm) 1.75rem;
+    border-bottom: 1px solid var(--color-border);
+    max-width: 40em;
+  }
+
+  /* The brand stop from the wordmark, as a quiet bullet. */
+  .criteria li::before {
+    content: '';
+    position: absolute;
+    left: 0.25rem;
+    top: calc(var(--space-sm) + 0.62em);
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+
+  .principles {
+    gap: var(--space-lg) var(--grid-gap);
+  }
+
+  .principles li {
+    max-width: 30em;
+  }
+
+  .principles strong {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .advisers__copy {
+    color: var(--color-text);
+    max-width: 32em;
+  }
+
+  /* ---------- Contact ---------- */
+
+  .contact address {
+    font-style: normal;
+    display: grid;
+    gap: var(--space-2xs);
+    margin-top: var(--space-lg);
+  }
+
+  .contact__name {
+    font-weight: 600;
+    margin-bottom: var(--space-xs);
+  }
+
+  .contact address a {
+    display: inline-block;
+    padding-block: 0.3rem;
+    font-size: var(--text-lg);
+    color: var(--color-accent-strong);
+    text-decoration-color: currentColor;
+  }
+
+  .contact address .muted {
+    margin-top: var(--space-xs);
+  }
+
+  .contact__form {
+    padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: #fff;
+  }
+
+  .contact__form-title {
+    margin-bottom: var(--space-lg);
+  }
+
+  @media (min-width: 48em) {
+    .principles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64em) {
+    .split__inner > * {
+      grid-column: span 4;
+    }
+
+    .split__inner > .split__body {
+      grid-column: 6 / span 7;
+    }
+
+    .contact__details {
+      position: sticky;
+      top: calc(var(--header-height) + var(--space-xl));
+    }
   }
 </style>
