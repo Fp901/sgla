@@ -1,12 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
-    { "source": "/work", "destination": "/", "statusCode": 301 },
-    { "source": "/services", "destination": "/", "statusCode": 301 },
-    { "source": "/about", "destination": "/", "statusCode": 301 },
-    { "source": "/contact", "destination": "/", "statusCode": 301 },
-    { "source": "/terms", "destination": "/", "statusCode": 301 },
-    { "source": "/thanks", "destination": "/", "statusCode": 301 }
+    { "source": "/work{/}?", "destination": "/", "statusCode": 301 },
+    { "source": "/services{/}?", "destination": "/", "statusCode": 301 },
+    { "source": "/about{/}?", "destination": "/", "statusCode": 301 },
+    { "source": "/contact{/}?", "destination": "/", "statusCode": 301 },
+    { "source": "/terms{/}?", "destination": "/", "statusCode": 301 },
+    { "source": "/thanks{/}?", "destination": "/", "statusCode": 301 }
   ],
   "headers": [
     {
